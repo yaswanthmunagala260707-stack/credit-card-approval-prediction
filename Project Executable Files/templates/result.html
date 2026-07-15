@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartBridge | Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">SmartBridge</header>
+
+  <main class="result-page">
+    {% if result == "APPROVED" %}
+      <div class="result-card approved">
+        <h1>✅ Application Approved</h1>
+        <p>Model confidence: {{ confidence }}</p>
+      </div>
+    {% else %}
+      <div class="result-card rejected">
+        <h1>❌ Application Rejected</h1>
+        <p>Model confidence: {{ confidence }}</p>
+      </div>
+    {% endif %}
+
+    <a class="btn" href="/predict">Check Another Application</a>
+  </main>
+</body>
+</html>

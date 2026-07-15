@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartBridge | Predict</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">SmartBridge</header>
+
+  <main class="form-page">
+    <h1>Credit Card Approval Prediction</h1>
+
+    <form action="/predict" method="POST" class="grid-form">
+      <div class="field">
+        <label for="gender">GENDER</label>
+        <select id="gender" name="gender" required>
+          <option value="F">FEMALE</option>
+          <option value="M">MALE</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="own_car">OWN CAR OR NOT</label>
+        <select id="own_car" name="own_car" required>
+          <option value="Y">YES</option>
+          <option value="N">NO</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="own_realty">OWN REALSTATE</label>
+        <select id="own_realty" name="own_realty" required>
+          <option value="N">NO</option>
+          <option value="Y">YES</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="income_total">TOTAL ANUAL INCOME</label>
+        <input type="number" step="any" id="income_total" name="income_total" value="50000" required>
+      </div>
+
+      <div class="field">
+        <label for="income_type">TYPE OF INCOME</label>
+        <select id="income_type" name="income_type" required>
+          <option value="Pensioner">Pensioner</option>
+          <option value="Working">Working</option>
+          <option value="Commercial associate">Commercial associate</option>
+          <option value="State servant">State servant</option>
+          <option value="Student">Student</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="education_type">EDUCATION</label>
+        <select id="education_type" name="education_type" required>
+          <option value="Higher education">Higher education</option>
+          <option value="Secondary / secondary special">Secondary / secondary special</option>
+          <option value="Incomplete higher">Incomplete higher</option>
+          <option value="Lower secondary">Lower secondary</option>
+          <option value="Academic degree">Academic degree</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="family_status">FAMILY STATUS</label>
+        <select id="family_status" name="family_status" required>
+          <option value="Married">Married</option>
+          <option value="Single / not married">Single / not married</option>
+          <option value="Civil marriage">Civil marriage</option>
+          <option value="Separated">Separated</option>
+          <option value="Widow">Widow</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="housing_type">TYPE OF HOUSING</label>
+        <select id="housing_type" name="housing_type" required>
+          <option value="House / apartment">House / apartment</option>
+          <option value="With parents">With parents</option>
+          <option value="Municipal apartment">Municipal apartment</option>
+          <option value="Rented apartment">Rented apartment</option>
+          <option value="Office apartment">Office apartment</option>
+          <option value="Co-op apartment">Co-op apartment</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="days_birth">DAYS BIRTH</label>
+        <input type="number" step="any" id="days_birth" name="days_birth" value="10704" required>
+      </div>
+
+      <div class="field">
+        <label for="days_employed">DAYS EMPLOYED</label>
+        <input type="number" step="any" id="days_employed" name="days_employed" value="765" required>
+      </div>
+
+      <div class="field">
+        <label for="family_members">FAMILY MEMBERS</label>
+        <select id="family_members" name="family_members" required>
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="emi_paid_off">EMI PAID OFF</label>
+        <select id="emi_paid_off" name="emi_paid_off" required>
+          {% for n in range(0, 21) %}
+          <option value="{{ n }}" {% if n==4 %}selected{% endif %}>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="emi_pastdues">EMI OF PASTDUES</label>
+        <select id="emi_pastdues" name="emi_pastdues" required>
+          {% for n in range(0, 11) %}
+          <option value="{{ n }}" {% if n==1 %}selected{% endif %}>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="number_of_loans">NUMBER OF LOANS</label>
+        <input type="number" id="number_of_loans" name="number_of_loans" value="2" required>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn btn-full">Predict</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
